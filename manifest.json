@@ -1,0 +1,10 @@
+{
+    "version":  "0.13.7",
+    "isDesktopOnly":  false,
+    "id":  "full-calendar-custom",
+    "name":  "Full Calendar Custom",
+    "description":  "Custom calendar solution for schedules, events, plans, tasks, and notes inside your vault.",
+    "author":  "Anton-Creates",
+    "authorUrl":  "https://github.com/Anton-Creates/Full-Callendar-",
+    "minAppVersion":  "1.12.7"
+}

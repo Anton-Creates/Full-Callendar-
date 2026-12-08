@@ -1,0 +1,269 @@
+# mkdocs.yaml
+site_name: Full Calendar Remastered
+site_description: Professional calendar solution for Obsidian with local and remote providers.
+site_author: YouFoundJK & Contributors
+site_url: https://obsidian-full-calendar-remastered.github.io/plugin-full-calendar/
+repo_url: https://github.com/obsidian-full-calendar-remastered/plugin-full-calendar
+repo_name: obsidian-full-calendar-remastered/plugin-full-calendar
+docs_dir: docs
+theme:
+    name: material
+    custom_dir: docs/overrides
+    logo: assets/branding/icon-light.png
+    favicon: assets/branding/icon-dark.png
+    icon:
+        repo: fontawesome/brands/square-github
+    font:
+        text: Work Sans
+    features:
+        - navigation.instant
+        - navigation.tracking
+        - navigation.indexes
+        - navigation.tabs
+        - navigation.tabs.sticky
+        - navigation.top
+        - search.suggest
+        - search.highlight
+        - content.code.copy
+        - content.code.select
+        - content.code.annotate
+        - content.tool.feedback
+    palette:
+        - media: "(prefers-color-scheme: light)"
+          scheme: default
+          primary: white
+          accent: light blue
+          toggle:
+              icon: material/toggle-switch-off-outline
+              name: Switch to dark mode
+        - media: "(prefers-color-scheme: dark)"
+          scheme: slate
+          primary: black
+          accent: blue grey
+          toggle:
+              icon: material/toggle-switch
+              name: Switch to light mode
+markdown_extensions:
+    - toc:
+          permalink: true
+    - admonition
+    - pymdownx.details
+    - pymdownx.superfences:
+          custom_fences:
+            - name: mermaid
+              class: mermaid
+              format: !!python/name:pymdownx.superfences.fence_code_format
+    - pymdownx.emoji:
+          emoji_index: !!python/name:material.extensions.emoji.twemoji
+          emoji_generator: !!python/name:material.extensions.emoji.to_svg
+    - pymdownx.tabbed:
+          alternate_style: true
+    - pymdownx.tasklist:
+          custom_checkbox: true
+    - pymdownx.inlinehilite
+    - pymdownx.snippets
+    - pymdownx.keys
+    - pymdownx.caret
+    - attr_list
+    - md_in_html
+
+extra_javascript:
+    - assets/javascripts/nav-section-links.js
+    - assets/javascripts/theme-logo.js
+    - assets/javascripts/analytics-events.js
+    - assets/javascripts/showcase-modal.js
+    - assets/javascripts/version-switcher.js
+
+extra_css:
+      - assets/stylesheets/site-polish.css
+      - assets/stylesheets/showcase.css
+      - assets/stylesheets/nav-section-links.css
+      - assets/stylesheets/custom-footer.css
+      - assets/stylesheets/version-switcher.css
+
+plugins:
+    - search
+    - git-revision-date-localized:
+          enable_creation_date: true
+          type: datetime
+    - git-committers:
+          enabled: !ENV [CI, false]
+          repository: obsidian-full-calendar-remastered/plugin-full-calendar
+          cache_dir: .cache/plugin/git-committers
+          branch: main
+
+hooks:
+    - tools/generate_showcase.py
+
+extra:
+    analytics:
+        provider: custom
+        feedback:
+            title: Was this page helpful?
+            ratings:
+                - icon: material/emoticon-happy-outline
+                  name: This page was helpful
+                  data: 1
+                  note: >-
+                    Thanks for your feedback!
+                - icon: material/emoticon-sad-outline
+                  name: This page was not helpful
+                  data: 0
+                  note: >-
+                    Thanks for your feedback!
+
+
+nav:
+    - Home: 
+          - index.md
+          - What's New: whats_new.md
+          - Changelog: changelog.md
+          - Future & Sustainability: SustainabilityEthics.md
+    - User Docs:
+          - user/index.md
+          - Onboarding and Daily Use:
+                - user/guides/index.md
+                - Getting Started: getting_started.md
+                - Commands and Shortcuts: user/guides/commands-and-shortcuts.md
+                - Quick Workflows: user/guides/quick-workflows.md
+                - Troubleshooting: user/guides/troubleshooting.md
+          - Calendar Types:
+                - user/calendars/index.md
+                - Full Note Calendar: user/calendars/local.md
+                - Daily Note Calendar: user/calendars/dailynote.md
+                - Journals Calendar: user/calendars/journals.md
+                - ICS (Remote and Local): user/calendars/ics.md
+                - CalDAV: user/calendars/caldav.md
+                - CalDAV Tasks: user/calendars/caldav-tasks.md
+                - Google Calendar: user/calendars/gcal.md
+                - Google Tasks: user/calendars/gtasks.md
+                - Outlook Calendar: user/calendars/outlook.md
+                - Tasks Plugin Integration: user/calendars/tasks-plugin-integration.md
+                - TaskNotes Integration: user/calendars/tasknotes.md
+                - ActivityWatch Integration: user/calendars/activitywatch.md
+                - Obsidian Bases Calendar: user/calendars/bases.md
+                - Holidays Calendar: user/calendars/holidays.md
+          - Working with Events:
+                - user/events/index.md
+                - Event Management: user/events/manage.md
+                - Recurring Events: user/events/recurring.md
+                - Tasks: user/events/tasks.md
+                - Category Coloring: user/events/categories.md
+                - Timezone Support: user/events/timezones.md
+                - Hover and Context Menu: user/events/hover_context.md
+          - Views:
+                - user/views/index.md
+                - Calendar Cockpit (Left Panel): user/views/calendar-cockpit.md
+                - Workspaces: user/views/workspaces.md
+                - Timeline View Usage: user/views/timeline_view.md
+          - Features:    
+                - user/features/index.md
+                - FCR Command (NLP): user/features/nlp.md
+                - Task Backlog Panel: user/features/tasks-backlog.md
+                - Interactions and Gestures: user/features/interactions.md
+                - Milestones and Progress: user/features/milestones.md
+                - Reminders and Notifications: user/features/reminders.md
+                - FCR Reminder Companion: user/features/fcr-reminder.md
+                - Wellness Break Timer: user/features/break-timer.md
+                - Export Event Cache (ICS): user/features/ics-export.md
+                - Weather Forecasts: user/features/weather.md
+                - Status Bar Integration: user/features/statusbar.md
+                - Internationalization: user/features/i18n.md
+                - Link Notes to Remote Events: user/features/event-linked-notes.md
+                - Note Templating System: user/features/templates.md
+                - Live Preview Decorators: user/features/live-preview.md
+                - Developer API & CLI: user/features/api.md
+                - Share Availability: user/features/availability.md
+                - Calendar Agent (Managed AI & BYOK): user/features/agent.md
+          - Embedded Calendars:
+                  - user/embeds/index.md
+                  - Deep Dive Specs: user/embeds/deep_dive.md
+                  - Dashboard Showcases: user/embeds/showcase.md
+          - Chrono Analyser: 
+                - user/chrono_analyser/index.md
+                - Introduction: user/chrono_analyser/introduction.md
+                - Embedded Charts: user/chrono_analyser/embedded_charts.md
+                - Use Cases: user/chrono_analyser/usecases.md
+                - Configuration: user/chrono_analyser/settings.md
+                - FAQ: user/chrono_analyser/faq.md
+          - Settings and Customization:
+                - user/settings/index.md
+                - Calendar Sources: user/settings/sources.md
+                - Display and Behavior: user/settings/fc_config.md
+                - Categories and Colors: user/settings/categories.md
+                - Workspaces: user/settings/workspaces.md
+                - Reminders: user/settings/reminders.md
+                - API and Security: user/settings/api.md
+    - Architecture Docs:
+          - architecture/system/index.md
+          - API:
+                - architecture/api/index.md
+                - Overview: architecture/api/overview.md
+                - Calendar Agent Specification: architecture/api/agent-spec.md
+                - Public JS API: architecture/api/public-api.md
+                - REST Server: architecture/api/rest-server.md
+                - Scopes & Authorization: architecture/api/scopes-permissions.md
+                - Internal API Engine: architecture/api/internal-api.md
+                - Recipes & Integration Blueprints: architecture/api/recipes-blueprints.md
+          - System:
+                - architecture/system/overview.md
+                - Event Cache: architecture/system/eventcache.md
+                - Event Filtering & Sorting: architecture/system/event-filtering-sorting.md
+                - Performance and Staged Loading: architecture/system/performance.md
+                - Event Storage and Identifiers: architecture/system/event-storage.md
+                - FullCalendar Interop: architecture/system/interop.md
+                - API Architecture: architecture/system/api-architecture.md
+                - API Integration Blueprint: architecture/system/api-integration-blueprint.md
+                - Data Flow: architecture/system/data-flow.md
+                - Core Systems: architecture/system/core-systems.md
+                - Extending the Plugin: architecture/system/extending.md
+                - Testing and Validation: architecture/system/testing.md
+                - Backward Compatibility: architecture/system/backward-compatibility.md
+                - Live Preview System: architecture/system/live-preview.md
+                - Styling & CSS Architecture: architecture/system/styling.md
+          - Provider Architecture:
+                - architecture/calendars/architecture.md
+                - Outlook Provider: architecture/calendars/outlook.md
+                - Tasks Integration: architecture/calendars/tasks-integration.md
+                - Task Backlog Integration: architecture/calendars/task-backlog.md
+          - Events:
+                - architecture/events/architecture.md
+          - Implementations:
+                - architecture/calendars/provider-implementations.md
+                - New Provider Blueprint: architecture/calendars/provider-blueprint.md
+          - Features:
+                - architecture/system/features/index.md
+                - Settings Architecture: architecture/settings/architecture.md
+                - Timezone Architecture: architecture/system/features/timezone-architecture.md
+                - Reminders Architecture: architecture/system/features/reminders-architecture.md
+                - NLP Architecture: architecture/system/features/nlp-architecture.md
+                - Milestones Architecture: architecture/system/features/milestones-architecture.md
+                - ActivityWatch Architecture: architecture/activitywatch/index.md
+                - ActivityWatch Implementation: architecture/activitywatch/implementation.md
+                - Linked Notes to Remote Events: architecture/system/features/event-linked-notes.md
+                - Daily-Note Date Navigation: architecture/system/features/daily-note-date-navigation.md
+                - Note Templating Architecture: architecture/system/features/templates.md
+                - FCR Reminder Companion App: architecture/system/features/fcr-reminder-architecture.md
+                - Break Timer Architecture: architecture/system/features/break-timer-architecture.md
+                - ICS Export Architecture: architecture/system/features/ics-export-architecture.md
+                - Availability Sharing Architecture: architecture/system/features/availability-architecture.md
+                - Calendar Agent Architecture: architecture/system/features/agent-architecture.md
+          - Views Architecture:
+                - architecture/views/architecture.md
+                - Calendar Cockpit Architecture: architecture/views/calendar-sidebar-architecture.md
+                - Unified Embedded Widgets Architecture: architecture/views/embedded_widgets.md
+          - ChronoAnalyser:
+                - architecture/chrono_analyser/architecture.md
+                - Analysis Types Implementation: architecture/chrono_analyser/analysis-types.md
+                - Insights Engine Implementation: architecture/chrono_analyser/insights-architecture.md
+          - Dev Logs:
+                - architecture/dev-logs/index.md
+                - Calendar Load Profiling Audit: architecture/dev-logs/devlog_calendar_load_profiling_2026-04-11.md
+                - RRULE Timezone Date-Shift Fix: architecture/dev-logs/devlog_rrule_timezone_patch.md
+                - Weather Forecast Integration: architecture/dev-logs/devlog_weather_integration.md
+    - Reference:
+          - Data Integrity and File Modifications: user/reference/data_integrity.md
+          - Outbound Network Requests: user/reference/network_requests.md
+    - Privacy and Terms:
+          - Privacy Policy: user/legal/privacy-policy.md
+          - Terms of Service: user/legal/terms-of-service.md

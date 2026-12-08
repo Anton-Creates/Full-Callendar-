@@ -1,0 +1,48 @@
+# vscode
+.vscode 
+__pycache__
+# Intellij
+*.iml
+.idea
+
+# npm
+node_modules
+coverage/
+
+# Don't include the compiled main.js file in the repo.
+# They should be uploaded to GitHub releases instead.
+main.js
+styles.css
+main.css
+
+# Exclude sourcemaps
+*.map
+
+# Ignore everything in obsidian-dev-vault
+obsidian-dev-vault/
+
+# Others
+src/**/.*
+docs/**/.*
+**/instructions
+exported*
+.DS_Store
+*.lnk
+css_report.txt
+lint_report.txt
+site/
+scratch
+tmp
+
+# Local vault configuration (private)
+.vault-config.json
+release-template.md
+
+# direnv config
+.envrc
+.direnv
+
+# External independent repositories (e.g., private gateway-worker)
+externals/
+
+
